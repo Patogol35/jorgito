@@ -16,7 +16,7 @@ import {
   Tooltip,
   useMediaQuery,
 } from "@mui/material";
-
+import { delay, SUGGESTIONS, followUp } from "./chatbot.config2";
 import { useTheme } from "@mui/material/styles";
 import SmartToyIcon from "@mui/icons-material/SmartToy";
 import SendIcon from "@mui/icons-material/Send";
