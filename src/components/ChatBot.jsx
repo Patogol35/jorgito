@@ -531,6 +531,90 @@ export default function ChatBot({ t }) {
             )}
 
             <div ref={bottomRef} />
+            {/* SUGERENCIAS INICIALES */}
+
+{messages.length === 1 && !typing && (
+  <Box
+    sx={{
+      display: "flex",
+      flexDirection: "column",
+      gap: 0.8,
+      px: 1.25,
+      pb: 1.25,
+    }}
+  >
+    <Typography
+      variant="caption"
+      sx={{
+        color: theme.palette.text.secondary,
+        opacity: 0.75,
+        mb: 0.2,
+      }}
+    >
+      Puedes preguntarme:
+    </Typography>
+
+    <Box
+      component="button"
+      onClick={() => sendMessage("¿Quién es Jorge?")}
+      sx={{
+        textAlign: "left",
+        border: `1px solid ${
+          isDark
+            ? "rgba(255,255,255,0.12)"
+            : "rgba(0,0,0,0.10)"
+        }`,
+        bgcolor: "transparent",
+        color: theme.palette.text.primary,
+        borderRadius: 2,
+        px: 1.4,
+        py: 0.9,
+        cursor: "pointer",
+        fontSize: "0.88rem",
+        transition: "background-color 0.2s ease",
+
+        "&:hover": {
+          bgcolor: isDark
+            ? "rgba(255,255,255,0.07)"
+            : "rgba(0,0,0,0.04)",
+        },
+      }}
+    >
+      ¿Quién es Jorge?
+    </Box>
+
+    <Box
+      component="button"
+      onClick={() =>
+        sendMessage("¿Cómo contactar a Jorge?")
+      }
+      sx={{
+        textAlign: "left",
+        border: `1px solid ${
+          isDark
+            ? "rgba(255,255,255,0.12)"
+            : "rgba(0,0,0,0.10)"
+        }`,
+        bgcolor: "transparent",
+        color: theme.palette.text.primary,
+        borderRadius: 2,
+        px: 1.4,
+        py: 0.9,
+        cursor: "pointer",
+        fontSize: "0.88rem",
+        transition: "background-color 0.2s ease",
+
+        "&:hover": {
+          bgcolor: isDark
+            ? "rgba(255,255,255,0.07)"
+            : "rgba(0,0,0,0.04)",
+        },
+      }}
+    >
+      ¿Cómo contactar a Jorge?
+    </Box>
+  </Box>
+)}
           </Box>
 
           {/* INPUT */}
