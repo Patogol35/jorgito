@@ -18,7 +18,7 @@ import {
   Tooltip,
   useMediaQuery,
 } from "@mui/material";
-import { delay, SUGGESTIONS, followUp } from "./chatbot.config2";
+
 import { useTheme } from "@mui/material/styles";
 import SmartToyIcon from "@mui/icons-material/SmartToy";
 import SendIcon from "@mui/icons-material/Send";
@@ -31,6 +31,10 @@ import DeleteIcon from "@mui/icons-material/Delete";
 
 const API_URL = "https://groqbot-08r8.onrender.com/api/chat";
 const MAX_MESSAGE_LENGTH = 1500;
+const SUGGESTIONS = [
+  "👤 ¿Quién es Jorge?",
+  "📩 ¿Cómo contactar a Jorge?",
+];
 
 /* =========================
    COMPONENTE
@@ -424,40 +428,36 @@ export default function ChatBot({ t }) {
               </IconButton>
             </Box>
           </Box>
+
           {/* SUGERENCIAS */}
-<Box sx={{ p: 1 }}>
-  {isLandscape ? (
-    <Box
-      sx={{
-        display: "flex",
-        gap: 1,
-        overflowX: "auto",
-        whiteSpace: "nowrap",
-        pb: 1,
-      }}
-    >
-      {SUGGESTIONS.map((q) => (
-        <Chip
-          key={q}
-          label={q}
-          size="small"
-          onClick={() => sendMessage(q)}
-          sx={{ flexShrink: 0 }}
-        />
-      ))}
-    </Box>
-  ) : (
-    <Stack direction="row" flexWrap="wrap" gap={1}>
-      {SUGGESTIONS.map((q) => (
-        <Chip
-          key={q}
-          label={q}
-          size="small"
-          onClick={() => sendMessage(q)}
-        />
-      ))}
-    </Stack>
-  )}
+
+<Box
+  sx={{
+    px: 1.25,
+    py: 0.8,
+  }}
+>
+  <Box
+    sx={{
+      display: "flex",
+      flexWrap: "wrap",
+      gap: 0.7,
+    }}
+  >
+    {SUGGESTIONS.map((q) => (
+      <Chip
+        key={q}
+        label={q}
+        size="small"
+        onClick={() => sendMessage(q)}
+        sx={{
+          fontSize: "0.78rem",
+          height: 30,
+          borderRadius: 2,
+        }}
+      />
+    ))}
+  </Box>
 </Box>
 
           {/* MENSAJES */}
@@ -637,4 +637,4 @@ export default function ChatBot({ t }) {
       )}
     </>
   );
-      }
+          }
