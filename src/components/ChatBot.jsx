@@ -531,79 +531,6 @@ export default function ChatBot({ t }) {
             )}
 
             <div ref={bottomRef} />
-            {/* SUGERENCIAS INICIALES */}
-
-{messages.length === 1 && !typing && (
-  <Box
-    sx={{
-      display: "flex",
-      flexWrap: "wrap",
-      gap: 0.7,
-      px: 1.25,
-      pb: 1,
-    }}
-  >
-    <Box
-      component="button"
-      onClick={() => sendMessage("¿Quién es Jorge?")}
-      sx={{
-        border: `1px solid ${
-          isDark
-            ? "rgba(255,255,255,0.14)"
-            : "rgba(0,0,0,0.10)"
-        }`,
-        bgcolor: "transparent",
-        color: theme.palette.text.secondary,
-        borderRadius: 2,
-        px: 1.1,
-        py: 0.55,
-        fontSize: "0.78rem",
-        cursor: "pointer",
-        transition: "all 0.2s ease",
-
-        "&:hover": {
-          color: theme.palette.text.primary,
-          bgcolor: isDark
-            ? "rgba(255,255,255,0.07)"
-            : "rgba(0,0,0,0.04)",
-        },
-      }}
-    >
-      👤 ¿Quién es Jorge?
-    </Box>
-
-    <Box
-      component="button"
-      onClick={() =>
-        sendMessage("¿Cómo contactar a Jorge?")
-      }
-      sx={{
-        border: `1px solid ${
-          isDark
-            ? "rgba(255,255,255,0.14)"
-            : "rgba(0,0,0,0.10)"
-        }`,
-        bgcolor: "transparent",
-        color: theme.palette.text.secondary,
-        borderRadius: 2,
-        px: 1.1,
-        py: 0.55,
-        fontSize: "0.78rem",
-        cursor: "pointer",
-        transition: "all 0.2s ease",
-
-        "&:hover": {
-          color: theme.palette.text.primary,
-          bgcolor: isDark
-            ? "rgba(255,255,255,0.07)"
-            : "rgba(0,0,0,0.04)",
-        },
-      }}
-    >
-      📩 Contactar a Jorge
-    </Box>
-  </Box>
-)}
           </Box>
 
           {/* INPUT */}
@@ -673,4 +600,4 @@ export default function ChatBot({ t }) {
       )}
     </>
   );
-     } 
+      }
