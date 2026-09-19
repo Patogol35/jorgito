@@ -34,6 +34,7 @@ const MAX_MESSAGE_LENGTH = 1500;
 const SUGGESTIONS = [
   "¿Quién es Jorge?",
   "¿Cómo contactar a Jorge?",
+  "¿Cuál es la formación de Jorge?",
 ];
 
 /* =========================
