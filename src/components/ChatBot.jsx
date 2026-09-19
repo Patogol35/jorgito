@@ -537,50 +537,39 @@ export default function ChatBot({ t }) {
   <Box
     sx={{
       display: "flex",
-      flexDirection: "column",
-      gap: 0.8,
+      flexWrap: "wrap",
+      gap: 0.7,
       px: 1.25,
-      pb: 1.25,
+      pb: 1,
     }}
   >
-    <Typography
-      variant="caption"
-      sx={{
-        color: theme.palette.text.secondary,
-        opacity: 0.75,
-        mb: 0.2,
-      }}
-    >
-      Puedes preguntarme:
-    </Typography>
-
     <Box
       component="button"
       onClick={() => sendMessage("¿Quién es Jorge?")}
       sx={{
-        textAlign: "left",
         border: `1px solid ${
           isDark
-            ? "rgba(255,255,255,0.12)"
+            ? "rgba(255,255,255,0.14)"
             : "rgba(0,0,0,0.10)"
         }`,
         bgcolor: "transparent",
-        color: theme.palette.text.primary,
+        color: theme.palette.text.secondary,
         borderRadius: 2,
-        px: 1.4,
-        py: 0.9,
+        px: 1.1,
+        py: 0.55,
+        fontSize: "0.78rem",
         cursor: "pointer",
-        fontSize: "0.88rem",
-        transition: "background-color 0.2s ease",
+        transition: "all 0.2s ease",
 
         "&:hover": {
+          color: theme.palette.text.primary,
           bgcolor: isDark
             ? "rgba(255,255,255,0.07)"
             : "rgba(0,0,0,0.04)",
         },
       }}
     >
-      ¿Quién es Jorge?
+      👤 ¿Quién es Jorge?
     </Box>
 
     <Box
@@ -589,29 +578,29 @@ export default function ChatBot({ t }) {
         sendMessage("¿Cómo contactar a Jorge?")
       }
       sx={{
-        textAlign: "left",
         border: `1px solid ${
           isDark
-            ? "rgba(255,255,255,0.12)"
+            ? "rgba(255,255,255,0.14)"
             : "rgba(0,0,0,0.10)"
         }`,
         bgcolor: "transparent",
-        color: theme.palette.text.primary,
+        color: theme.palette.text.secondary,
         borderRadius: 2,
-        px: 1.4,
-        py: 0.9,
+        px: 1.1,
+        py: 0.55,
+        fontSize: "0.78rem",
         cursor: "pointer",
-        fontSize: "0.88rem",
-        transition: "background-color 0.2s ease",
+        transition: "all 0.2s ease",
 
         "&:hover": {
+          color: theme.palette.text.primary,
           bgcolor: isDark
             ? "rgba(255,255,255,0.07)"
             : "rgba(0,0,0,0.04)",
         },
       }}
     >
-      ¿Cómo contactar a Jorge?
+      📩 Contactar a Jorge
     </Box>
   </Box>
 )}
@@ -684,4 +673,4 @@ export default function ChatBot({ t }) {
       )}
     </>
   );
-                }
+     } 
