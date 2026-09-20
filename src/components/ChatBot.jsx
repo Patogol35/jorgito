@@ -31,12 +31,6 @@ import DeleteIcon from "@mui/icons-material/Delete";
 
 const API_URL = "https://groqbot-08r8.onrender.com/api/chat";
 const MAX_MESSAGE_LENGTH = 1500;
-const SUGGESTIONS = [
-  "¿Quién es Jorge?",
-  "¿Cómo contactar a Jorge?",
-  "¿Cuál es la formación de Jorge?",
-  "Stack de Jorge",
-];
 
 /* =========================
    COMPONENTE
@@ -446,7 +440,8 @@ export default function ChatBot({ t }) {
       gap: 0.7,
     }}
   >
-    {SUGGESTIONS.map((q) => (
+  
+    {t.chatbot.suggestions.map((q) => (
       <Chip
         key={q}
         label={q}
