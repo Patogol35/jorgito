@@ -156,6 +156,7 @@ Además, domino herramientas de desarrollo, pruebas de APIs, virtualización, se
   "¿Cómo contactar a Jorge?",
   "¿Cuál es la formación de Jorge?",
   "Stack de Jorge",
+        "Certificados de Jorge",
 ],
 },
 
@@ -425,6 +426,7 @@ I am also skilled in development tools, API testing, virtualization, network sec
   "How can I contact Jorge?",
   "What is Jorge's education?",
   "Jorge's tech stack",
+        "Jorge's certifications",
 ],
 },
 
