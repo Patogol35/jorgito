@@ -151,6 +151,12 @@ Además, domino herramientas de desarrollo, pruebas de APIs, virtualización, se
     "Hola 👋 Soy Sasha, la asistente virtual de Jorge. Puedes preguntarme sobre su perfil, experiencia o proyectos.",
   placeholder: "Escribe tu mensaje…",
   typing: "Sasha está escribiendo…",
+      suggestions: [
+  "¿Quién es Jorge?",
+  "¿Cómo contactar a Jorge?",
+  "¿Cuál es la formación de Jorge?",
+  "Stack de Jorge",
+],
 },
 
     certifications: {
@@ -414,6 +420,12 @@ I am also skilled in development tools, API testing, virtualization, network sec
     "Hello 👋 I'm Sasha, Jorge's virtual assistant. You can ask me about his profile, experience, or projects.",
   placeholder: "Type your message…",
   typing: "Sasha is typing…",
+      suggestions: [
+  "Who is Jorge?",
+  "How can I contact Jorge?",
+  "What is Jorge's education?",
+  "Jorge's tech stack",
+],
 },
 
     certifications: {
