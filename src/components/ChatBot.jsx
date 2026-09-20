@@ -35,6 +35,7 @@ const SUGGESTIONS = [
   "¿Quién es Jorge?",
   "¿Cómo contactar a Jorge?",
   "¿Cuál es la formación de Jorge?",
+  "Stack de Jorge",
 ];
 
 /* =========================
