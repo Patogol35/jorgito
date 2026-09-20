@@ -205,18 +205,6 @@ if (localResponses) {
     },
   ]);
 
-  setHistory((current) => [
-    ...current,
-    {
-      role: "user",
-      content: userMessage,
-    },
-    {
-      role: "assistant",
-      content: localResponse,
-    },
-  ]);
-
   setTyping(false);
   return;
 }
