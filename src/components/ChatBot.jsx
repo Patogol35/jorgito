@@ -31,31 +31,6 @@ import DeleteIcon from "@mui/icons-material/Delete";
 
 const API_URL = "https://groqbot-08r8.onrender.com/api/chat";
 const MAX_MESSAGE_LENGTH = 1500;
-const ENGLISH_LOCAL_RESPONSES = {
-  "Who is Jorge?": [
-    "Jorge Patricio Santamaría Cherrez is a Systems Engineer with a Master's degree in Software Engineering. He specializes in Full Stack development, virtualization, and cybersecurity.",
-    "Jorge is a Software Engineer and Full Stack Developer. He holds a Master's degree in Software Engineering from UNIR in Spain.",
-    "Jorge Patricio Santamaría Cherrez is a Full Stack Developer with a background in Systems Engineering and a Master's degree in Software Engineering.",
-  ],
-
-  "How can I contact Jorge?": [
-    'You can contact Jorge through the "Contact" section of his portfolio.',
-    'You can get in touch with Jorge through the Contact section of his portfolio.',
-    'To contact Jorge, use the Contact section available on his portfolio.',
-  ],
-
-  "What is Jorge's education?": [
-    "Jorge studied Systems Engineering at Universidad Indoamérica in Ecuador and later completed a Master's degree in Software Engineering at UNIR in Spain.",
-    "Jorge holds a degree in Systems Engineering from Universidad Indoamérica in Ecuador and a Master's degree in Software Engineering from UNIR in Spain.",
-    "Jorge's education includes a degree in Systems Engineering and a Master's degree in Software Engineering from UNIR, Spain.",
-  ],
-
-  "Jorge's tech stack": [
-    "Jorge works mainly with React, JavaScript, Django, Java, PostgreSQL, and MySQL. He also uses Render, Vercel, AWS, Postman, VirtualBox, and RustDesk.",
-    "Jorge's main technologies include React, JavaScript, Django, Java, PostgreSQL, and MySQL, along with Render, Vercel, AWS, Postman, VirtualBox, and RustDesk.",
-    "Jorge's stack includes React, JavaScript, Django, Java, PostgreSQL, MySQL, Render, Vercel, AWS, Postman, VirtualBox, and RustDesk.",
-  ],
-};
 
 /* =========================
    COMPONENTE
@@ -187,41 +162,9 @@ export default function ChatBot({ t }) {
       ]);
 
       setInput("");
-setTyping(true);
+      setTyping(true);
 
-const localResponses = ENGLISH_LOCAL_RESPONSES[userMessage];
-
-if (localResponses) {
-  const localResponse =
-    localResponses[
-      Math.floor(Math.random() * localResponses.length)
-    ];
-
-  setMessages((current) => [
-    ...current,
-    {
-      from: "bot",
-      text: localResponse,
-    },
-  ]);
-
-  setHistory((current) => [
-    ...current,
-    {
-      role: "user",
-      content: userMessage,
-    },
-    {
-      role: "assistant",
-      content: localResponse,
-    },
-  ]);
-
-  setTyping(false);
-  return;
-}
-
-try {
+      try {
         const response = await fetch(API_URL, {
           method: "POST",
           headers: {
@@ -691,4 +634,4 @@ try {
       )}
     </>
   );
-          }
+              }
