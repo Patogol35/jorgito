@@ -428,7 +428,7 @@ I am also skilled in development tools, API testing, virtualization, network sec
   "What is Jorge's education?",
   "Jorge's tech stack",
         "Jorge's certifications",
-          "Who is Jorge?",
+          "Who is Sasha?",
 ],
 },
 
