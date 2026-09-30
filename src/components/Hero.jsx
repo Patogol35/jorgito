@@ -19,7 +19,6 @@ import LinuxTerminal from "../components/LinuxTerminal";
 export default function Hero({ mode, setMode, t }) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
-const [openCV, setOpenCV] = useState(false);
 const [openTerminal, setOpenTerminal] = useState(false);
   const openTerminalWithSound = () => {
   const audio = new Audio("/sounds/terminal.wav");
@@ -192,11 +191,11 @@ mb: 1.5,
             >
               {[
   {
-  label: t.hero.buttons.cv,
-  icon: <DescriptionIcon />,
-  onClick: () => setOpenCV(true),
-  text: true,
-},
+    label: t.hero.buttons.cv,
+    icon: <DescriptionIcon />,
+    href: "/CV-Jorge.pdf",
+    text: true,
+  },
   {
     label: t.hero.buttons.title,
     icon: <WorkspacePremiumIcon />,
@@ -315,63 +314,6 @@ mb: 1.5,
         </>
       </Modal>
 
-
-      <Modal
-  open={openCV}
-  onClose={() => setOpenCV(false)}
-  sx={{
-    zIndex: 2000,
-    backgroundColor: "rgba(0,0,0,0.85)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  }}
->
-  <>
-    <IconButton
-      onClick={() => setOpenCV(false)}
-      sx={{
-        position: "fixed",
-        top: 20,
-        left: 20,
-        zIndex: 3000,
-        background: "rgba(0,0,0,0.6)",
-        color: "#fff",
-        backdropFilter: "blur(6px)",
-        "&:hover": {
-          background: "rgba(0,0,0,0.8)",
-        },
-      }}
-    >
-      <Close />
-    </IconButton>
-
-    <Box
-      sx={{
-        position: "relative",
-        width: { xs: "95%", md: "85%" },
-        height: "90vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Box
-        component="iframe"
-        src="/Jorge.CV.pdf"
-        title="CV de Jorge Patricio"
-        sx={{
-          width: "100%",
-          height: "100%",
-          border: "none",
-          borderRadius: 2,
-          backgroundColor: "#fff",
-        }}
-      />
-    </Box>
-  </>
-</Modal>
-
               <Modal
   open={openTerminal}
   onClose={() => setOpenTerminal(false)}
@@ -407,4 +349,4 @@ mb: 1.5,
 </Modal>
     </>
   );
-              }
+}
