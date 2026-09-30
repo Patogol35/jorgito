@@ -193,7 +193,7 @@ mb: 1.5,
   {
     label: t.hero.buttons.cv,
     icon: <DescriptionIcon />,
-    href: "/CV-Jorge.pdf",
+    href: "/CV-Jorge2.pdf",
     text: true,
   },
   {
