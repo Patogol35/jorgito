@@ -4,10 +4,10 @@ import {
   createTheme,
   CssBaseline,
   Box,
+  Paper,
   Container,
   Fab,
   Tooltip,
-  Divider,
   useMediaQuery,
 } from "@mui/material";
 
@@ -26,7 +26,6 @@ import Form from "./components/Form.jsx";
 
 import { translations } from "./i18n";
 
-const ACCENT = "#1976d2";
 const SCROLL_OFFSET = "80px";
 
 // Textos de respaldo por si todavía no existen en i18n
@@ -42,12 +41,8 @@ function Reveal({ children }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (reduceMotion) {
-      setVisible(true);
-      return;
-    }
     const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
+    if (reduceMotion || !node || typeof IntersectionObserver === "undefined") {
       setVisible(true);
       return;
     }
@@ -58,7 +53,7 @@ function Reveal({ children }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0.06 }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -69,7 +64,7 @@ function Reveal({ children }) {
       ref={ref}
       sx={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "none" : "translateY(16px)",
+        transform: visible ? "none" : "translateY(14px)",
         transition: reduceMotion ? "none" : "opacity 0.5s ease, transform 0.5s ease",
       }}
     >
@@ -82,7 +77,6 @@ function App() {
   const [mode, setMode] = useState(() => localStorage.getItem("themeMode") || "dark");
   const [lang, setLang] = useState(() => localStorage.getItem("lang") || "es");
 
-  // Persistencia
   useEffect(() => {
     localStorage.setItem("themeMode", mode);
   }, [mode]);
@@ -148,70 +142,55 @@ function App() {
       createTheme({
         palette: {
           mode,
-          primary: { main: ACCENT },
+          primary: { main: "#1976d2" },
           secondary: { main: "#ffeb3b" },
           background: {
-            default: mode === "dark" ? "#0a0a0a" : "#F1F5F9",
+            default: mode === "dark" ? "#0a0a0a" : "#E8F1F8",
             paper: mode === "dark" ? "#121212" : "#ffffff",
           },
           text: {
             primary: mode === "dark" ? "#ffffff" : "#0f172a",
           },
-          divider: mode === "dark" ? "rgba(255,255,255,0.10)" : "rgba(15,23,42,0.10)",
         },
         typography: {
           fontFamily: '"Plus Jakarta Sans", Manrope, Poppins, Roboto, sans-serif',
           h2: { fontWeight: 700 },
           h4: { fontWeight: 600 },
         },
-        shape: {
-          borderRadius: 12,
-        },
+        shape: { borderRadius: 12 },
       }),
     [mode]
   );
 
-  // "card" = sección en tarjeta, "plain" = sobre el fondo, para dar ritmo.
-  // Contact y Form van juntos en una sola sección.
   const sections = useMemo(
     () => [
-      { id: "about", variant: "plain", render: (t) => <About t={t} /> },
-      { id: "projects", variant: "card", render: (t) => <Projects t={t} /> },
-      { id: "skills", variant: "plain", render: (t) => <Skills t={t} /> },
-      { id: "certifications", variant: "card", render: (t) => <Certifications t={t} /> },
-      {
-        id: "contact",
-        variant: "card",
-        render: (t) => (
-          <>
-            <Contact t={t} />
-            <Divider sx={{ my: { xs: 4, md: 5 } }} />
-            {/* Ancla para enlaces antiguos a #form */}
-            <Box id="form" sx={{ scrollMarginTop: SCROLL_OFFSET }}>
-              <Form t={t} />
-            </Box>
-          </>
-        ),
-      },
+      { id: "about", color: "#2e7d32", Component: About },
+      { id: "projects", color: "#1976d2", Component: Projects },
+      { id: "skills", color: "#00897b", Component: Skills },
+      { id: "certifications", color: "#6D5BD0", Component: Certifications },
+      { id: "contact", color: "#d32f2f", Component: Contact },
+      { id: "form", color: "#fb8c00", Component: Form },
     ],
     []
   );
 
-  const floatingButtonSx = (theme) => ({
-    width: 48,
-    height: 48,
-    color: "#fff",
+  // Estilo común de los botones flotantes (cápsula de vidrio)
+  const fabSx = (theme) => ({
+    width: 46,
+    height: 46,
+    minHeight: 46,
+    color: theme.palette.mode === "dark" ? "#fff" : theme.palette.primary.main,
+    bgcolor: "transparent",
     boxShadow: "none",
-    bgcolor: theme.palette.mode === "dark" ? theme.palette.grey[900] : theme.palette.primary.main,
-    border: `1px solid ${
-      theme.palette.mode === "dark" ? "rgba(255,255,255,0.12)" : "transparent"
-    }`,
+    fontWeight: 800,
+    fontSize: "0.85rem",
+    letterSpacing: "1px",
     transition: "transform 0.2s ease, background-color 0.2s ease",
     "&:hover": {
       bgcolor:
-        theme.palette.mode === "dark" ? theme.palette.grey[800] : theme.palette.primary.dark,
+        theme.palette.mode === "dark" ? "rgba(255,255,255,0.10)" : "rgba(25,118,210,0.10)",
     },
-    "&:active": { transform: "scale(0.95)" },
+    "&:active": { transform: "scale(0.94)" },
   });
 
   return (
@@ -222,7 +201,11 @@ function App() {
         sx={(theme) => ({
           minHeight: "100vh",
           overflowX: "hidden",
-          bgcolor: theme.palette.background.default,
+          background:
+            theme.palette.mode === "dark"
+              ? `radial-gradient(ellipse at 50% -10%, rgba(25,118,210,0.14) 0%, transparent 55%), #0a0a0a`
+              : "linear-gradient(135deg, #E8F1F8 0%, #D4E1EC 100%)",
+          backgroundAttachment: "fixed",
         })}
       >
         <Navbar mode={mode} setMode={setMode} t={t} lang={lang} />
@@ -233,46 +216,66 @@ function App() {
           maxWidth="lg"
           disableGutters
           sx={{
-            py: { xs: 4, md: 8 },
+            py: { xs: 4, md: 7 },
             px: { xs: 1.5, sm: 2, md: 3, lg: 4 },
           }}
         >
-          {sections.map(({ id, variant, render }, index) => {
-            const isCard = variant === "card";
-            const isLast = index === sections.length - 1;
-
-            return (
-              <Reveal key={id}>
-                <Box
-                  component="section"
-                  id={id}
-                  sx={(theme) => ({
-                    scrollMarginTop: SCROLL_OFFSET,
-                    mb: isLast ? 0 : { xs: 4, md: 6 },
+          {sections.map(({ id, color, Component }) => (
+            <Reveal key={id}>
+              <Paper
+                component="section"
+                id={id}
+                elevation={0}
+                sx={(theme) => {
+                  const dark = theme.palette.mode === "dark";
+                  return {
+                    position: "relative",
+                    overflow: "hidden",
+                    mb: { xs: 3, md: 4 },
                     p: { xs: 3, md: 5 },
-                    ...(isCard
-                      ? {
-                          borderRadius: "18px",
-                          border: `1px solid ${theme.palette.divider}`,
-                          background:
-                            theme.palette.mode === "dark"
-                              ? `radial-gradient(ellipse at 15% 0%, ${ACCENT}26 0%, transparent 55%), #101216`
-                              : `radial-gradient(ellipse at 15% 0%, ${ACCENT}12 0%, transparent 55%), #ffffff`,
-                          boxShadow:
-                            theme.palette.mode === "light"
-                              ? "0 2px 8px rgba(15,23,42,0.06), 0 12px 32px rgba(15,23,42,0.04)"
-                              : "0 2px 8px rgba(0,0,0,0.4)",
-                        }
-                      : {
-                          px: { xs: 1, md: 2 },
-                        }),
-                  })}
-                >
-                  {render(t)}
-                </Box>
-              </Reveal>
-            );
-          })}
+                    borderRadius: "20px",
+                    scrollMarginTop: SCROLL_OFFSET,
+
+                    // Fondo: superficie sólida + brillo suave del color de la sección
+                    background: dark
+                      ? `radial-gradient(ellipse at 15% 0%, ${color}38 0%, transparent 55%),
+                         radial-gradient(ellipse at 100% 100%, ${color}20 0%, transparent 45%),
+                         #101216`
+                      : `radial-gradient(ellipse at 15% 0%, ${color}1f 0%, transparent 55%),
+                         #ffffff`,
+
+                    border: `1px solid ${color}${dark ? "44" : "38"}`,
+
+                    boxShadow: dark
+                      ? `0 10px 30px -14px ${color}66, 0 2px 8px rgba(0,0,0,0.4)`
+                      : `0 10px 30px -14px ${color}55, 0 2px 6px rgba(15,23,42,0.06)`,
+
+                    // Franja de color en el borde superior
+                    "&::before": {
+                      content: '""',
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: 3,
+                      background: `linear-gradient(90deg, ${color} 0%, ${color}00 70%)`,
+                    },
+
+                    // Hover: solo el borde y el brillo, sin mover la sección
+                    transition: "border-color 0.3s ease, box-shadow 0.3s ease",
+                    "&:hover": {
+                      borderColor: `${color}99`,
+                      boxShadow: dark
+                        ? `0 14px 40px -12px ${color}88, 0 2px 8px rgba(0,0,0,0.5)`
+                        : `0 14px 40px -12px ${color}77, 0 2px 6px rgba(15,23,42,0.08)`,
+                    },
+                  };
+                }}
+              >
+                <Component t={t} />
+              </Paper>
+            </Reveal>
+          ))}
         </Container>
 
         <Footer t={t} />
@@ -295,23 +298,36 @@ function App() {
           </Fab>
         </Tooltip>
 
-        {/* Controles: tema + idioma agrupados en un solo lugar */}
+        {/* Cápsula de vidrio: tema + idioma */}
         <Box
-          sx={{
+          sx={(theme) => ({
             position: "fixed",
             top: 90,
             right: 16,
             zIndex: 1200,
             display: "flex",
             flexDirection: "column",
-            gap: 1,
-          }}
+            gap: 0.5,
+            p: 0.5,
+            borderRadius: 999,
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
+            bgcolor:
+              theme.palette.mode === "dark" ? "rgba(18,18,18,0.7)" : "rgba(255,255,255,0.75)",
+            border: `1px solid ${
+              theme.palette.mode === "dark" ? "rgba(255,255,255,0.12)" : "rgba(15,23,42,0.10)"
+            }`,
+            boxShadow:
+              theme.palette.mode === "dark"
+                ? "0 6px 20px rgba(0,0,0,0.5)"
+                : "0 6px 20px rgba(15,23,42,0.12)",
+          })}
         >
           <Tooltip title={labels.theme} placement="left">
             <Fab
               aria-label="tema"
               onClick={() => setMode((prev) => (prev === "light" ? "dark" : "light"))}
-              sx={floatingButtonSx}
+              sx={fabSx}
             >
               {mode === "light" ? <Brightness4 /> : <Brightness7 />}
             </Fab>
@@ -322,12 +338,7 @@ function App() {
               aria-label="idioma"
               disableRipple
               onClick={() => setLang((prev) => (prev === "es" ? "en" : "es"))}
-              sx={(theme) => ({
-                ...floatingButtonSx(theme),
-                fontWeight: 800,
-                fontSize: "0.9rem",
-                letterSpacing: "1px",
-              })}
+              sx={fabSx}
             >
               {lang === "es" ? "EN" : "ES"}
             </Fab>
