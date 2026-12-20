@@ -152,7 +152,7 @@ export default function Footer({ t }) {
                 color: "rgba(255,255,255,0.98)",
               }}
             >
-              Jorge Patricio Santamaría Cherrez graduado de ingles
+              Jorge Patricio Santamaría Cherrez
             </Typography>
           </MotionDiv>
 
