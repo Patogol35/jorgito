@@ -223,6 +223,12 @@ Además, domino herramientas de desarrollo, pruebas de APIs, virtualización, se
   title: "Apps Demostrativas",
       view: "Ver proyecto",
   items: [
+
+    {
+  titulo: "Portafolio Personal",
+  descripcion: "React + Portafolio profesional",
+  link: "https://portafolio-jorgepatricio.vercel.app/",
+},
     {
       titulo: "Aplicación del Clima",
       descripcion: "Consumo de API + React",
@@ -501,6 +507,12 @@ I am also skilled in development tools, API testing, virtualization, network sec
   title: "Demo Applications",
       view: "View Project", //
   items: [
+
+    {
+  titulo: "Personal Portfolio",
+  descripcion: "React + Professional Portfolio",
+  link: "https://portafolio-jorgepatricio.vercel.app/",
+},
     {
       titulo: "Weather App",
       descripcion: "API consumption + React",
