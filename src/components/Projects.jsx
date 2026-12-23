@@ -3,6 +3,7 @@ import { useTheme } from "@mui/material/styles";
 import { motion } from "framer-motion";
 
 // Íconos
+import LanguageIcon from "@mui/icons-material/Language";
 import WbSunnyIcon from "@mui/icons-material/WbSunny";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import MovieIcon from "@mui/icons-material/Movie";
@@ -187,6 +188,7 @@ export default function Projects({ t }) {
 ];
 
   const icons = [
+    LanguageIcon,
   WbSunnyIcon,
   ShoppingCartIcon,
     ChessIcon,
