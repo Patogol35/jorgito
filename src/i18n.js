@@ -209,6 +209,13 @@ Además, domino herramientas de desarrollo, pruebas de APIs, virtualización, se
       año: 2025,
       link: "https://www.credly.com/badges/cfe457d9-e1ee-45c8-9098-9fc9cc18493e/linked_in_profile",
     },
+
+    {
+  titulo: "Desarrollo con la API de Claude",
+  institucion: "Claude Academy",
+  año: 2026,
+  link: "https://academy.claude.com/verify/2139ba16f24ea77d0e24d9debcae21f",
+},
   ],
 },
 
@@ -481,6 +488,12 @@ I am also skilled in development tools, API testing, virtualization, network sec
       año: 2025,
       link: "https://www.credly.com/badges/cfe457d9-e1ee-45c8-9098-9fc9cc18493e/linked_in_profile",
     },
+    {
+  titulo: "Building with the Claude API",
+  institucion: "Claude Academy",
+  año: 2026,
+  link: "https://academy.claude.com/verify/2139ba16f24ea77d0e24d9debcae21f",
+},
   ],
 },
 
