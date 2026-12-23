@@ -52,6 +52,7 @@ export default function Certifications({ t }) {
     { type: "mui", icon: WorkspacePremiumIcon },
     { type: "lucide", icon: Bot },
     { type: "lucide", icon: Brain },
+    { type: "lucide", icon: Bot },
   ];
 
   const iconColors = [
@@ -61,6 +62,7 @@ export default function Certifications({ t }) {
     "#1976d2",
     "#3b82f6",
     "#2563eb",
+    "#3b82f6",
   ];
 
   return (
